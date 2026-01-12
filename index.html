@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flow Ultra – Video Prompt Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { font-family: system-ui, sans-serif; background:#f6f7f9; margin:0; padding:20px; }
+    .container { max-width:900px; margin:auto; background:#fff; border-radius:12px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+    label { font-weight:600; font-size:14px; }
+    input, select, textarea { width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; margin-top:6px; }
+    textarea { min-height:120px; }
+    button { padding:10px 14px; border-radius:10px; border:none; cursor:pointer; font-weight:600; }
+    .preset-bar { display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
+    .preset-bar button { background:#f3f4f6; }
+    .preset-bar button:hover { background:#111827; color:#fff; }
+    .generate { background:#111827; color:#fff; margin-top:20px; }
+  </style>
+</head>
+<body>
+<div class="container">
+<h1>🎬 Flow Ultra – Video Prompt Generator</h1>
+<p>Template prompt video khusus Flow Ultra (auto translate ID → EN).</p>
+
+<h3>🎛 Preset Flow</h3>
+<div class="preset-bar">
+  <button onclick="applyPreset('lebaran')">🎁 Lebaran Hampers</button>
+  <button onclick="applyPreset('luxury')">💎 Luxury Product</button>
+</div>
+
+<div class="grid">
+  <div><label>Jenis Video</label><select id="type"><option>Cinematic</option><option>Commercial</option></select></div>
+  <div><label>Subjek</label><input id="subject"></div>
+  <div><label>Style</label><input id="style"></div>
+  <div><label>Lighting</label><select id="lighting"><option>Soft natural daylight</option><option>Warm cinematic lighting</option></select></div>
+  <div><label>Camera</label><select id="camera"><option>Slow dolly in</option><option>Slow pan</option></select></div>
+  <div><label>Mood</label><input id="mood"></div>
+  <div><label>Durasi</label><select id="duration"><option>5 seconds</option><option>6 seconds</option></select></div>
+  <div><label>Extra</label><input id="extra"></div>
+</div>
+
+<button class="generate" onclick="generatePrompt()">Generate Prompt</button>
+<textarea id="result" readonly></textarea>
+</div>
+
+<script>
+const presets = {
+  lebaran: {type:'Commercial',subject:'premium Lebaran hampers',style:'pastel green and cream luxury',lighting:'Soft natural daylight',camera:'Slow dolly in',mood:'nuansa hangat',duration:'5 seconds',extra:'kemasan premium'},
+  luxury: {type:'Cinematic',subject:'luxury product',style:'dark elegant tones',lighting:'Warm cinematic lighting',camera:'Slow pan',mood:'exclusive',duration:'6 seconds',extra:'shallow depth of field'}
+};
+
+const dictionary = {
+  "kue kering lebaran":"eid cookies",
+  "hampers lebaran":"eid hamper",
+  "lebaran":"eid",
+  "nuansa hangat":"warm atmosphere",
+  "kemasan premium":"premium packaging"
+};
+
+function translateToEN(t){
+  let r=t.toLowerCase();
+  for (const k in dictionary){ r=r.replaceAll(k,dictionary[k]); }
+  return r;
+}
+
+function applyPreset(k){
+  const p=presets[k];
+  type.value=p.type; subject.value=p.subject; style.value=p.style;
+  lighting.value=p.lighting; camera.value=p.camera; mood.value=p.mood;
+  duration.value=p.duration; extra.value=p.extra;
+  generatePrompt();
+}
+
+function generatePrompt(){
+  result.value = `${type.value} video of ${translateToEN(subject.value)}, ${translateToEN(style.value)}, ${lighting.value}, ${camera.value} camera movement, ${translateToEN(mood.value)} atmosphere${extra.value?', '+translateToEN(extra.value):''}, ${duration.value}.`;
+}
+</script>
+</body>
+</html>
